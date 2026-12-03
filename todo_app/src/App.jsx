@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Routes, Route, Link } from 'react-router';
+import { Routes, Route, NavLink } from 'react-router';
 import Home from './Home.jsx';
 import TodoList from './TodoList.jsx';
 
@@ -26,27 +26,32 @@ export default function App() {
   }
 
   return (
-    <div>
-      {/* Link: زي <a> بس ما بيعمل reload للصفحة */}
-      <nav>
-        <Link to="/">Home</Link> | <Link to="/todos">Todo List</Link>
+    <div className="app">
+      <nav className="nav">
+        <span className="logo">🎀 Pinky Todos</span>
+        {/* NavLink: زي Link، بس بيحط class "active" على الصفحة اللي إنتِ فيها */}
+        <div className="nav-links">
+          <NavLink to="/" end>Home</NavLink>
+          <NavLink to="/todos">Todo List</NavLink>
+        </div>
       </nav>
 
-      {/* Routes: كل Route بيقول: إذا الرابط هيك، اعرض هاد المكون */}
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route
-          path="/todos"
-          element={
-            <TodoList
-              todos={todos}
-              onAdd={addTodo}
-              onDelete={deleteTodo}
-              onToggle={toggleTodo}
-            />
-          }
-        />
-      </Routes>
+      <main>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route
+            path="/todos"
+            element={
+              <TodoList
+                todos={todos}
+                onAdd={addTodo}
+                onDelete={deleteTodo}
+                onToggle={toggleTodo}
+              />
+            }
+          />
+        </Routes>
+      </main>
     </div>
   );
 }

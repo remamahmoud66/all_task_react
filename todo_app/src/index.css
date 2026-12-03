@@ -1,111 +1,264 @@
+/* الخطوط */
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap');
+
+/* الألوان (متغيرات) */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  --pink-light: #fde2ec;  /* زهري بارد فاتح */
+  --pink-soft:  #f9c5d8;  /* زهري بارد */
+  --pink-cool:  #f3a6c4;  /* زهري وسط */
+  --pink-dark:  #c2185b;  /* زهري غامق */
+  --pink-deep:  #880e4f;  /* زهري غامق كتير (للنص) */
+  --white:      #fffafc;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  margin: 0;
+  min-height: 100vh;
+  font-family: 'Quicksand', sans-serif;
+  color: var(--pink-deep);
+  background:
+    radial-gradient(circle at 15% 20%, #ffffff 0, transparent 30%),
+    radial-gradient(circle at 85% 80%, var(--pink-soft) 0, transparent 35%),
+    linear-gradient(135deg, var(--pink-light), #fbd3e3);
+  background-attachment: fixed;
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
+/* فيونكات طايرة بالخلفية */
+body::before,
+body::after {
+  content: '🎀';
+  position: fixed;
+  font-size: 90px;
+  opacity: 0.25;
+  pointer-events: none;
+  animation: float 6s ease-in-out infinite;
+}
+body::before { top: 10%; left: 5%; rotate: -15deg; }
+body::after  { bottom: 8%; right: 5%; rotate: 15deg; animation-delay: -3s; }
+
+@keyframes float {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -16px; }
+}
+
+/* ===== الحاوية ===== */
+.app {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
   margin: 0 auto;
+  padding: 24px 16px 60px;
+}
+
+/* ===== الـ Navbar ===== */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px 10px 22px;
+  margin-bottom: 48px;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  border: 2px solid #fff;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(194, 24, 91, 0.12);
+}
+.logo {
+  font-family: 'Pacifico', cursive;
+  font-size: 22px;
+  color: var(--pink-dark);
+}
+.nav-links { display: flex; gap: 6px; }
+.nav-links a {
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  color: var(--pink-deep);
+  text-decoration: none;
+  transition: 0.2s;
+}
+.nav-links a:hover  { background: var(--pink-light); }
+.nav-links a.active { background: var(--pink-dark); color: #fff; }
+
+/* ===== الكرت ===== */
+.card {
+  position: relative;
+  padding: 48px 32px 36px;
+  background: var(--white);
+  border: 3px solid var(--pink-soft);
+  border-radius: 28px;
+  box-shadow: 0 20px 50px rgba(194, 24, 91, 0.18);
+}
+/* خياطة منقطة جوا الكرت */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 2px dashed var(--pink-soft);
+  border-radius: 22px;
+  pointer-events: none;
+}
+/* الفيونكة فوق الكرت */
+.bow {
+  position: absolute;
+  top: -34px;
+  left: 50%;
+  translate: -50% 0;
+  font-size: 56px;
+  filter: drop-shadow(0 4px 6px rgba(194, 24, 91, 0.3));
+  animation: wiggle 3s ease-in-out infinite;
+}
+@keyframes wiggle {
+  0%, 100% { rotate: -6deg; }
+  50%      { rotate: 6deg; }
+}
+
+.title {
+  font-family: 'Pacifico', cursive;
+  font-weight: 400;
+  font-size: 40px;
   text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
+  color: var(--pink-dark);
+}
+.subtitle {
+  margin: 6px 0 28px;
+  text-align: center;
+  font-weight: 600;
+  color: #b0577e;
+}
+.home { text-align: center; }
+
+/* ===== الأزرار ===== */
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--pink-cool), var(--pink-dark));
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(194, 24, 91, 0.35);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(194, 24, 91, 0.45);
+}
+
+/* ===== خانة الإضافة ===== */
+.add-form { display: flex; gap: 10px; margin-bottom: 24px; }
+.add-input {
+  flex: 1;
+  padding: 12px 18px;
+  border: 2px solid var(--pink-soft);
+  border-radius: 999px;
+  background: var(--pink-light);
+  color: var(--pink-deep);
+  font-family: inherit;
+  font-size: 16px;
+  outline: none;
+  transition: 0.2s;
+}
+.add-input::placeholder { color: #d48aa9; }
+.add-input:focus { border-color: var(--pink-dark); background: #fff; }
+
+/* ===== المهام ===== */
+.todo-list {
+  list-style: none;
   display: flex;
   flex-direction: column;
-  box-sizing: border-box;
+  gap: 10px;
+}
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--pink-light);
+  border: 2px solid transparent;
+  border-radius: 18px;
+  transition: 0.2s;
+  animation: pop 0.3s ease;
+}
+.todo-item:hover { border-color: var(--pink-soft); }
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: none; }
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+/* الـ checkbox الدائري */
+.todo-item input {
+  appearance: none;
+  flex-shrink: 0;
+  display: grid;
+  place-content: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--pink-dark);
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.todo-item input:checked { background: var(--pink-dark); }
+.todo-item input:checked::before {
+  content: '✓';
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
+.todo-text { flex: 1; font-weight: 600; word-break: break-word; }
+
+/* شكل المهمة لما تخلص: خط عليها + فيونكة صغيرة */
+.todo-item.done .todo-text {
+  text-decoration: line-through;
+  text-decoration-color: var(--pink-dark);
+  text-decoration-thickness: 2px;
+  color: #c98aa6;
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
+.todo-item.done .todo-text::after {
+  content: ' 🎀';
+  display: inline-block;
+  margin-left: 4px;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+/* زر الحذف */
+.delete-btn {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--pink-dark);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.delete-btn:hover {
+  background: var(--pink-dark);
+  color: #fff;
+  transform: rotate(90deg);
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.empty {
+  padding: 24px;
+  text-align: center;
+  font-weight: 600;
+  color: #b0577e;
+}
+
+/* ===== الموبايل ===== */
+@media (max-width: 480px) {
+  .nav   { flex-direction: column; gap: 8px; border-radius: 24px; padding: 12px; }
+  .card  { padding: 44px 18px 28px; }
+  .title { font-size: 32px; }
 }
